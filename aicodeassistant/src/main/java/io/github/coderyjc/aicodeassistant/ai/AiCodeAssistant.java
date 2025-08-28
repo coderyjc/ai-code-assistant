@@ -23,4 +23,11 @@ public class AiCodeAssistant {
         return aiMessage.text();
     }
 
+    public String chatWithMessage(UserMessage userMessage){
+        ChatResponse chatResponse = qwenChatModel.chat(userMessage);
+        AiMessage aiMessage = chatResponse.aiMessage();
+        log.info("AI Output: " + aiMessage.toString());
+        return aiMessage.text();
+    }
+
 }
