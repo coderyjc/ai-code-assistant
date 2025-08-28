@@ -1,0 +1,38 @@
+package io.github.coderyjc.aicodeassistant.ai;
+
+import jakarta.annotation.Resource;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import java.sql.SQLOutput;
+
+/**
+ * ClassName: AiCodeAssistantServiceTest
+ * Package: io.github.coderyjc.aicodeassistant.ai
+ * Description:
+ *
+ * @Author Yan Jingcun
+ * @Create 2025/8/28 10:12
+ * @Version 1.0
+ */
+@SpringBootTest
+public class AiCodeAssistantServiceTest {
+
+    @Resource
+    private AiCodeAssistantService aiCodeAssistantService;
+
+    @Test
+    void chat() {
+        String result = aiCodeAssistantService.chat("你好，你是什么模型？");
+        System.out.println(result);
+    }
+
+    @Test
+    void chatWithMemory() {
+        String result = aiCodeAssistantService.chat("Hello, I am coderyan!");
+        System.out.println(result);
+        result = aiCodeAssistantService.chat("Hey, Who am I?");
+        System.out.println(result);
+    }
+
+}
