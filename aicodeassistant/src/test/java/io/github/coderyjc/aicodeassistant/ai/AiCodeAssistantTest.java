@@ -15,7 +15,7 @@ public class AiCodeAssistantTest {
 
     @Test
     void chat() {
-        aiCodeAssistant.chat("hello");
+        aiCodeAssistant.chat("你好，你是谁？");
     }
 
     @Test
