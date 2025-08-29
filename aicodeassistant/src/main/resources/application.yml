@@ -7,3 +7,6 @@ langchain4j:
       chat-model:
         model-name: qwen-max
         api-key: sk-c0206df653e34f2293f05cad45917434
+      embedding-model:
+        model-name: text-embedding-v4
+        api-key: sk-c0206df653e34f2293f05cad45917434

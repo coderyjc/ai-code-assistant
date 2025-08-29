@@ -1,8 +1,6 @@
 package io.github.coderyjc.aicodeassistant.ai;
 
 import dev.langchain4j.service.SystemMessage;
-import dev.langchain4j.service.spring.AiService;
-import jdk.javadoc.doclet.Reporter;
 
 import java.util.List;
 

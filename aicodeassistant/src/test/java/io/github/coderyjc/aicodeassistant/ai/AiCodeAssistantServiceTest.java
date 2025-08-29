@@ -41,4 +41,10 @@ public class AiCodeAssistantServiceTest {
         AiCodeAssistantService.Report report = aiCodeAssistantService.chatForReport(userMessage);
         System.out.println(report);
     }
+
+    @Test
+    void chatWithRAG() {
+        String result = aiCodeAssistantService.chat("为我列举Obsidian的Dataview有哪些查询类型？");
+        System.out.println(result);
+    }
 }
