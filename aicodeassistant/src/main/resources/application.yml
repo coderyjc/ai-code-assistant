@@ -10,3 +10,5 @@ langchain4j:
       embedding-model:
         model-name: text-embedding-v4
         api-key: sk-c0206df653e34f2293f05cad45917434
+bigmodel:
+  api-key: cf91bfae39774ec0835de5b2a5f5fa18.hcqtHDESKLVarGet

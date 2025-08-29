@@ -4,14 +4,12 @@ import jakarta.annotation.Resource;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import java.sql.SQLOutput;
-
 /**
  * ClassName: AiCodeAssistantServiceTest
  * Package: io.github.coderyjc.aicodeassistant.ai
  * Description:
  *
- * @Author Yan Jingcun
+ * @Author Jingcun Yan
  * @Create 2025/8/28 10:12
  * @Version 1.0
  */
@@ -51,6 +49,12 @@ public class AiCodeAssistantServiceTest {
     @Test
     void chatWithTools() {
         String result = aiCodeAssistantService.chat("为我列举Dataview的函数集合");
+        System.out.println(result);
+    }
+
+    @Test
+    void chatWithMcp(){
+        String result = aiCodeAssistantService.chat("Obsidian的Dataview函数比原生的js有什么优势?");
         System.out.println(result);
     }
 }

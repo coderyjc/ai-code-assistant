@@ -4,6 +4,7 @@ import dev.langchain4j.data.document.Document;
 import dev.langchain4j.data.document.loader.FileSystemDocumentLoader;
 import dev.langchain4j.data.document.splitter.DocumentByParagraphSplitter;
 import dev.langchain4j.data.segment.TextSegment;
+import dev.langchain4j.mcp.McpToolProvider;
 import dev.langchain4j.memory.ChatMemory;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import dev.langchain4j.model.chat.ChatModel;
@@ -38,6 +39,9 @@ public class AiCodeAssistantServiceFactory {
     @Resource
     private ContentRetriever contentRetriever;
 
+    @Resource
+    private McpToolProvider mcpToolProvider;
+
     @Bean
     public AiCodeAssistantService aiCodeAssistantService() {
         ChatMemory chatMemory = MessageWindowChatMemory.withMaxMessages(10);
@@ -47,6 +51,7 @@ public class AiCodeAssistantServiceFactory {
                 .chatMemory(chatMemory)
                 .contentRetriever(contentRetriever) // RAG
                 .tools(new ObsidianDataviewTool()) // 工具调用
+                .toolProvider(mcpToolProvider)
                 .build();
         return aiCodeAssistantService;
     }
