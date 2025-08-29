@@ -1,5 +1,6 @@
 package io.github.coderyjc.aicodeassistant.ai;
 
+import dev.langchain4j.service.Result;
 import dev.langchain4j.service.SystemMessage;
 
 import java.util.List;
@@ -25,5 +26,8 @@ public interface AiCodeAssistantService {
     Report chatForReport(String userMessage);
 //    学习报告
     record Report(String name, List<String> suggestionList) {}
+
+    @SystemMessage(fromResource = "system_prompt.txt")
+    Result<String> chatWithRag(String userMessage);
 
 }

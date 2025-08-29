@@ -1,8 +1,12 @@
 package io.github.coderyjc.aicodeassistant.ai;
 
+import dev.langchain4j.rag.content.Content;
+import dev.langchain4j.service.Result;
 import jakarta.annotation.Resource;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
+
+import java.util.List;
 
 /**
  * ClassName: AiCodeAssistantServiceTest
@@ -42,8 +46,11 @@ public class AiCodeAssistantServiceTest {
 
     @Test
     void chatWithRAG() {
-        String result = aiCodeAssistantService.chat("为我列举Obsidian的Dataview有哪些查询类型？");
-        System.out.println(result);
+        Result<String> result = aiCodeAssistantService.chatWithRag("为我列举Obsidian的Dataview有哪些查询类型？");
+        String content = result.content();
+        List<Content> sources = result.sources();
+        System.out.println(content);
+        System.out.println(sources);
     }
 
     @Test
