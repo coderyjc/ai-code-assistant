@@ -13,6 +13,7 @@ import dev.langchain4j.rag.content.retriever.EmbeddingStoreContentRetriever;
 import dev.langchain4j.service.AiServices;
 import dev.langchain4j.store.embedding.EmbeddingStore;
 import dev.langchain4j.store.embedding.EmbeddingStoreIngestor;
+import io.github.coderyjc.aicodeassistant.ai.tools.ObsidianDataviewTool;
 import jakarta.annotation.Resource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -73,9 +74,9 @@ public class AiCodeAssistantServiceFactory {
                 .chatModel(qwenChatModel)
                 .chatMemory(chatMemory)
                 .contentRetriever(contentRetriever) // RAG
+                .tools(new ObsidianDataviewTool()) // 工具调用
                 .build();
         return aiCodeAssistantService;
     }
-
 
 }
