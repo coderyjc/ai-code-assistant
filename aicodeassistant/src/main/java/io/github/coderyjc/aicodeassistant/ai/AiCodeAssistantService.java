@@ -2,6 +2,9 @@ package io.github.coderyjc.aicodeassistant.ai;
 
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.spring.AiService;
+import jdk.javadoc.doclet.Reporter;
+
+import java.util.List;
 
 
 /**
@@ -19,4 +22,10 @@ public interface AiCodeAssistantService {
 
     @SystemMessage(fromResource =  "system_prompt.txt")
     String chat(String userMessage);
+
+    @SystemMessage(fromResource =  "system_prompt.txt")
+    Report chatForReport(String userMessage);
+//    学习报告
+    record Report(String name, List<String> suggestionList) {}
+
 }

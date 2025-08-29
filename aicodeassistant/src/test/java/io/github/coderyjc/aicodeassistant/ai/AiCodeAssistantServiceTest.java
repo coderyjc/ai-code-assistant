@@ -35,4 +35,10 @@ public class AiCodeAssistantServiceTest {
         System.out.println(result);
     }
 
+    @Test
+    void chatForReport() {
+        String userMessage = "你好，请为我定制一份学习SpringCloud的学习路线";
+        AiCodeAssistantService.Report report = aiCodeAssistantService.chatForReport(userMessage);
+        System.out.println(report);
+    }
 }
