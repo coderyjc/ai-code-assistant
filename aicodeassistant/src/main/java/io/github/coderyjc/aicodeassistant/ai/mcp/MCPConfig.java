@@ -9,6 +9,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.time.Duration;
+
 /**
  * ClassName: MCPConfig
  * Package: io.github.coderyjc.aicodeassistant.ai.mcp
@@ -31,6 +33,7 @@ public class MCPConfig {
                 .sseUrl("https://open.bigmodel.cn/api/mcp/web_search/sse?Authorization=" + apiKey)
                 .logRequests(true)
                 .logResponses(true)
+                .timeout(Duration.ofSeconds(500))
                 .build();
 //        创建MCP客户端
         McpClient mcpClient = new DefaultMcpClient.Builder()

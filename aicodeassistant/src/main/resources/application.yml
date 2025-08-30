@@ -1,6 +1,10 @@
 spring:
   application:
     name: aicodeassistant
+server:
+  port: 8081
+  servlet:
+    content-path: /api
 langchain4j:
   community:
     dashscope:
@@ -10,5 +14,8 @@ langchain4j:
       embedding-model:
         model-name: text-embedding-v4
         api-key: sk-c0206df653e34f2293f05cad45917434
+      streaming-chat-model:
+        model-name: qwen-max
+        api-key: sk-c0206df653e34f2293f05cad45917434
 bigmodel:
-  api-key: cf91bfae39774ec0835de5b2a5f5fa18.hcqtHDESKLVarGet
+  api-key: c24c23a1a7024f35ab01d9e7eb562858.jH1fwvqhgJDJvZrj
