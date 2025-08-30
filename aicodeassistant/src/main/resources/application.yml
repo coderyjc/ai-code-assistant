@@ -18,4 +18,4 @@ langchain4j:
         model-name: qwen-max
         api-key: < Your Qwen API-Key >
 bigmodel:
-  api-key: < Your Qwen API-Key >
+  api-key: < Your bigmodel API-Key >
