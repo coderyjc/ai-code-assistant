@@ -34,7 +34,7 @@ import java.util.List;
 public class AiCodeAssistantServiceFactory {
 
     @Resource
-    private ChatModel qwenChatModel;
+    private ChatModel myQwenChatModel;
 
     @Resource
     private ContentRetriever contentRetriever;
@@ -47,7 +47,7 @@ public class AiCodeAssistantServiceFactory {
         ChatMemory chatMemory = MessageWindowChatMemory.withMaxMessages(10);
 //        构造AI service
         AiCodeAssistantService aiCodeAssistantService = AiServices.builder(AiCodeAssistantService.class)
-                .chatModel(qwenChatModel)
+                .chatModel(myQwenChatModel)
                 .chatMemory(chatMemory)
                 .contentRetriever(contentRetriever) // RAG
                 .tools(new ObsidianDataviewTool()) // 工具调用
